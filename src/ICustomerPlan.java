@@ -1,5 +1,7 @@
 interface ICustomerPlan {
-    double discount = 1;
+    double discount = 0;
+    double deliverydiscount = 0;
     String name = "Customer Plan";
-    double applyDiscount(double price);
+    double getDiscount();
+    double getDeliveryDiscount();
 }
