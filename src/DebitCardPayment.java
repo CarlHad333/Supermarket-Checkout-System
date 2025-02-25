@@ -25,4 +25,4 @@ public class DebitCardPayment extends BankCard {
     public String getPaymentType() {
         return "Debit Card";
     }
-} 
+}
