@@ -1,10 +1,16 @@
 public class PrimeDiscount implements ICustomerPlan {
 
-    private String name = "Prime";
-    protected double discount = 0.8;
+    private String name = "Prime Discount";
+    protected double discount = 0.2;
+    protected double deliverydiscount = 0.5;
 
-    public double applyDiscount(double price) {
-        return price * discount; // 20% discount
+    public double getDiscount() {
+        return discount;
+    }
+
+    @Override
+    public double getDeliveryDiscount() {
+        return deliverydiscount;
     }
 
     public void setDiscount(double discount) {

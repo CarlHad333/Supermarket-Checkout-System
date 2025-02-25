@@ -1,10 +1,16 @@
 class PlatinumDiscount implements ICustomerPlan {
 
     private String name = "Platinum Discount";
-    protected double discount = 0.7;
+    protected double discount = 0.3;
+    protected double deliverydiscount = 1;
 
-    public double applyDiscount(double price) {
-        return price * discount; // 20% discount
+    public double getDiscount() {
+        return discount;
+    }
+
+    @Override
+    public double getDeliveryDiscount() {
+        return deliverydiscount;
     }
 
     public void setDiscount(double discount) {
