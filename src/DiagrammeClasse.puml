@@ -1,0 +1,166 @@
+@startuml Supermarket System
+
+' Interfaces
+interface IPaymentStrategy {
+    +pay(amount: double): boolean
+    +verifyPayment(): boolean
+    +getPaymentType(): String
+}
+
+interface ICustomerPlan {
+    +getDiscount(price: double): double
+    +getDeliveryDiscount(price: double): double
+}
+
+interface IItemCategoryDiscount {
+    +applyCategoryDiscount(price: double): double
+}
+
+' Abstract Classes
+abstract class BankCard {
+    #cardNumber: String
+    #pin: String
+    #expiryDate: String
+    #owner: Customer
+    +getCardNumber(): String
+    +getOwner(): Customer
+    #verifyPin(enteredPin: String): boolean
+}
+
+' Classes principales
+class Customer {
+    -firstName: String
+    -surname: String
+    -id: String
+    -xCoordinate: double
+    -yCoordinate: double
+    -cards: ArrayList<BankCard>
+    -bankAccount: CustomerBankAccount
+    +addCard(card: BankCard)
+    +getDeliveryDiscount(): double
+    +applyDiscount(price: double): double
+    +calculateDistanceToSupermarket(supermarketController: SupermarketController): double
+}
+
+class SupermarketController {
+    -name: String
+    -merchantId: String
+    -xCoordinate: double
+    -yCoordinate: double
+    -items: ArrayList<Item>
+    +processOrder(items: ArrayList<Item>, customer: Customer, card: BankCard, bank: Bank): double
+    -calculateSubtotal(items: ArrayList<Item>): double
+    -calculateTotalWeight(items: ArrayList<Item>): double
+    +addItem(item: Item): void
+    +removeItem(item: Item): void
+}
+
+class Bank {
+    -accounts: Map<String, CustomerBankAccount>
+    +addCustomerAccount(customer: Customer, account: CustomerBankAccount)
+    +validateTransaction(cardNumber: String, amount: double): boolean
+    +processTransaction(cardNumber: String, amount: double): boolean
+}
+
+class CustomerBankAccount {
+    -accountNumber: String
+    -balance: double
+    -cards: ArrayList<BankCard>
+    +addCard(card: BankCard)
+    +hasCard(cardNumber: String): boolean
+    +deductAmount(amount: double)
+}
+
+class Item {
+    -name: String
+    -price: double
+    -category: IItemCategoryDiscount
+    -quantity: int
+    -weight: double
+    +getTotalPrice(): double
+    +getWeight(): double
+}
+
+class DeliveryCalculator {
+    {static} -BASE_DELIVERY_FEE: double
+    {static} -WEIGHT_THRESHOLD: double
+    {static} -DISTANCE_THRESHOLD: double
+    {static} +calculateDeliveryFee(totalWeight: double, distance: double, customer: Customer): double
+}
+
+class CreditCardPayment {
+    -cvv: String
+}
+
+class DebitCardPayment {
+    -cvv: String
+}
+
+class POS {
+    -paymentStrategy: IPaymentStrategy
+    -transactionComplete: boolean
+    -bankAuthSystem: BankAuthorizationSystem
+    +processPayment(amount: double): boolean
+    +printReceipt()
+}
+
+class BankAuthorizationSystem {
+    +requestAuthorization(cardNumber: String, amount: double): boolean
+    +verifyCardValidity(cardNumber: String): boolean
+}
+
+' Implémentations des plans clients
+class PlatinumDiscount {
+    -discount: double
+    -deliverydiscount: double
+}
+
+class PrimeDiscount {
+    -discount: double
+    -deliverydiscount: double
+
+}
+
+class NoDiscount {
+    -discount: double
+    -deliverydiscount: double
+
+}
+
+' Implémentations des catégories
+class DairyProductsCategoryDiscount {
+    -discount: double
+}
+
+class FreshVegetablesCategoryDiscount {
+    -discount: double
+}
+
+' Relations
+BankCard ..|> IPaymentStrategy
+CreditCardPayment --|> BankCard
+DebitCardPayment --|> BankCard
+
+Customer "1" -- "1" CustomerBankAccount
+Customer "1" -- "*" BankCard
+Customer "1" -- "1" ICustomerPlan
+
+PlatinumDiscount ..|> ICustomerPlan
+PrimeDiscount ..|> ICustomerPlan
+NoDiscount ..|> ICustomerPlan
+
+DairyProductsCategoryDiscount ..|> IItemCategoryDiscount
+FreshVegetablesCategoryDiscount ..|> IItemCategoryDiscount
+
+Item "1" -- "1" IItemCategoryDiscount
+SupermarketController "1" -- "*" Item
+SupermarketController "1" -- "1" DeliveryCalculator
+SupermarketController "1" -- "*" BankCard
+
+Bank "1" -- "*" CustomerBankAccount
+CustomerBankAccount "1" -- "*" BankCard
+
+POS -- IPaymentStrategy
+POS -- BankAuthorizationSystem
+
+@enduml
