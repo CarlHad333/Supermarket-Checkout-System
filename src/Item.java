@@ -15,6 +15,15 @@ class Item {
     }
 
     public double getTotalPrice() {
-        return price * quantity;
+        return category.applyCategoryDiscount(price) * quantity;
+    }
+
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public int getQuantity() {
+        return quantity;
     }
 }
