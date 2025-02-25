@@ -1,22 +1,14 @@
 import java.util.ArrayList;
 
 // Supermarket class
-<<<<<<< HEAD
-public class Supermarket {
-=======
 public class SupermarketController {
->>>>>>> dev_ilias
     private static final String ID_PREFIX = "MERCH";
     private String name;
     private String merchantId;
     private double xCoordinate;
     private double yCoordinate;
 
-<<<<<<< HEAD
-    public Supermarket(String name, double xCoordinate, double yCoordinate) {
-=======
     public SupermarketController(String name, double xCoordinate, double yCoordinate) {
->>>>>>> dev_ilias
         this.merchantId = ID_PREFIX + IdGenerator.getNextId(ID_PREFIX);
         this.name = name;
         this.xCoordinate = xCoordinate;
@@ -36,25 +28,15 @@ public class SupermarketController {
         double totalWeight = calculateTotalWeight(items);
         double distance = customer.calculateDistanceToSupermarket(this);
         double deliveryFee = DeliveryCalculator.calculateDeliveryFee(totalWeight, distance, customer);
-<<<<<<< HEAD
-        
-        double total = subtotal + deliveryFee;
-        
-=======
 
         double total = subtotal + deliveryFee;
 
->>>>>>> dev_ilias
         // Process payment through the provided bank
         if (bank.processTransaction(card.getCardNumber(), total)) {
             scheduleDelivery(items, customer, distance);
             return total;
         }
-<<<<<<< HEAD
-        
-=======
 
->>>>>>> dev_ilias
         throw new RuntimeException("Payment failed");
     }
 
